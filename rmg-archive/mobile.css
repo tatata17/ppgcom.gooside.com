@@ -81,3 +81,41 @@ html.rmg-mobile td:not([background]):not([height]):not([width]),
 html.rmg-mobile th:not([background]):not([height]):not([width]) {
   min-width: 2.6em;   /* 幅・高さ・背景が指定されたセル (飾り枠や余白用) は対象外 */
 }
+
+/* ---- shortfilms/ (PpG-Short Films倉庫) 専用 ----
+   右側に固定されたメニューと、そのための右余白 (160〜170px) で本文が極端に細くなるため、
+   メニューを本文の上に置き、余白を詰める。フィルム風の左列は縮小して残す。 */
+html.rmg-mobile:has(link[href$="sfilm.css"]) #menu {
+  position: static;
+  width: auto;
+  margin: 0 6px 10px;
+  padding: 6px 10px;
+}
+html.rmg-mobile:has(link[href$="sfilm.css"]) #menu a {
+  display: inline-block;
+  margin-right: 1em;
+}
+html.rmg-mobile:has(link[href$="sfilm.css"]) #main {
+  margin: 0;
+  padding: 6px;
+}
+html.rmg-mobile:has(link[href$="sfilm.css"]) .description {
+  margin-right: 0;
+}
+html.rmg-mobile:has(link[href$="sfilm.css"]) .articlebody {
+  padding: 6px 2px;
+}
+html.rmg-mobile table.film {
+  width: 100%;
+  background-size: 124px auto;
+}
+html.rmg-mobile table.film td[width="164"] {
+  width: 124px;
+  min-width: 124px;
+}
+html.rmg-mobile table.film td[width="164"] img {
+  max-width: 91px;
+}
+html.rmg-mobile table.film td[width="321"] {
+  padding-left: 4px;
+}

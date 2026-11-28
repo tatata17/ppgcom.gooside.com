@@ -41,6 +41,51 @@
     css.href = new URL('mobile.css', me.src).href;
     head.appendChild(css);
     document.documentElement.className += ' rmg-mobile';
+
+    // 表の中の画像は CSS の「最大 100%」だけだと、隣の文章に押されて極端に小さくなることがある。
+    // 元の幅と、同じ行に並ぶ画像の数から「これ以上は縮めない幅」を決める。
+    // それでページが画面からはみ出す場合は、控えめな値でやり直し、だめなら何もしない。
+    var imgWidth = function (img) {
+      return parseInt(img.getAttribute('width'), 10) || img.naturalWidth || 0;
+    };
+    var applyMin = function (ratio) {
+      var vw = document.documentElement.clientWidth || window.innerWidth || 360;
+      var imgs = document.querySelectorAll('td img, th img');
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        img.style.minWidth = '';
+        var w = imgWidth(img);
+        if (w < 60) continue;                       // アイコン類はそのまま
+        var row = img.closest('tr');
+        if (!row) continue;
+        var n = 0;
+        var inRow = row.querySelectorAll('img');
+        for (var k = 0; k < inRow.length; k++) {
+          if (imgWidth(inRow[k]) >= 60 && inRow[k].closest('tr') === row) n++;
+        }
+        var room = Math.floor(vw * ratio);
+        if (n > 1) room = Math.min(room, Math.floor((vw - 24) / n) - 10);
+        var min = Math.min(w, room);
+        if (min >= 40) img.style.minWidth = min + 'px';
+      }
+    };
+    var overflows = function () {
+      var d = document.documentElement;
+      return d.scrollWidth > d.clientWidth + 1;
+    };
+    var keepImages = function () {
+      if (!document.body) return;
+      applyMin(0);                                  // いったん解除して、元からはみ出すページかを見る
+      if (overflows()) return;
+      var steps = [0.24, 0.16];
+      for (var s = 0; s < steps.length; s++) {
+        applyMin(steps[s]);
+        if (!overflows()) return;
+      }
+      applyMin(0);
+    };
+    document.addEventListener('DOMContentLoaded', keepImages);
+    window.addEventListener('load', keepImages);
   }
 
   // フレームの中では、メニュー用の細いフレームには帯を出さない
