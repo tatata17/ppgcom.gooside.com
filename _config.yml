@@ -1,3 +1,7 @@
 plugins:
 - jekyll-sitemap
-google_analytics: G-WXXXXXXXXX
+
+# 公開サイトには含めないもの (リポジトリには残す)
+exclude:
+- tools
+- README.md
