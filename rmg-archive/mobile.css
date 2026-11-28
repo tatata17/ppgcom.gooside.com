@@ -60,3 +60,24 @@ html.rmg-mobile h2,
 html.rmg-mobile h3 {
   box-sizing: border-box;
 }
+
+/* 枠線・余白つきの画像が、その分だけ画面からはみ出すのを防ぐ */
+html.rmg-mobile img {
+  box-sizing: border-box;
+}
+
+/* 表の中にある幅固定の区切り線は「100%」が効かず表を押し広げるので、画面幅を基準に上限をかける */
+html.rmg-mobile td hr,
+html.rmg-mobile th hr {
+  max-width: 86vw;
+}
+
+/* 表の中の長い英単語・URL・カンマ区切りの連続で、表が画面より広がるのを防ぐ。
+   そのぶん細い列が 1 文字幅まで潰れないよう、セルに最小幅を持たせる */
+html.rmg-mobile body {
+  overflow-wrap: anywhere;
+}
+html.rmg-mobile td:not([background]):not([height]):not([width]),
+html.rmg-mobile th:not([background]):not([height]):not([width]) {
+  min-width: 2.6em;   /* 幅・高さ・背景が指定されたセル (飾り枠や余白用) は対象外 */
+}
