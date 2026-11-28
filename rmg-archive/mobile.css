@@ -1,0 +1,62 @@
+/*
+ * Read Me! GIRLS! 非公式アーカイブ: スマホ向けの表示調整
+ * banner.js がスマホと判定したときだけ読み込まれる。PC 表示には影響しない。
+ * 原本の配色・文章・画像は変えず、画面幅に収めることだけを行う。
+ */
+
+html.rmg-mobile body {
+  margin: 0 !important;
+  padding: 0 6px;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* 画像・埋め込みは画面幅まで縮小 (縦横比は保つ) */
+html.rmg-mobile img,
+html.rmg-mobile embed,
+html.rmg-mobile object,
+html.rmg-mobile iframe,
+html.rmg-mobile video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ピクセル指定の表・セル幅を解除して画面幅に収める (% 指定はそのまま) */
+html.rmg-mobile table {
+  max-width: 100%;
+}
+html.rmg-mobile table:not([width$="%"]) {
+  width: auto;
+}
+html.rmg-mobile td:not([width$="%"]),
+html.rmg-mobile th:not([width$="%"]) {
+  width: auto;
+}
+html.rmg-mobile td[nowrap],
+html.rmg-mobile th[nowrap] {
+  white-space: normal;
+}
+
+html.rmg-mobile pre {
+  white-space: pre-wrap;
+}
+
+/* 左メニュー + 本文の 2 段組 (トップページなど) は縦に並べる */
+html.rmg-mobile td[background*="ppgbg.gif"],
+html.rmg-mobile td[background*="ppgbg.gif"] ~ td {
+  display: block;
+  width: auto;
+}
+
+/* ピクセル幅が CSS で固定された箱 (例: 幅 800px の本文枠) も画面幅に収める */
+html.rmg-mobile body * {
+  max-width: 100%;
+}
+html.rmg-mobile div,
+html.rmg-mobile span,
+html.rmg-mobile p,
+html.rmg-mobile h1,
+html.rmg-mobile h2,
+html.rmg-mobile h3 {
+  box-sizing: border-box;
+}
