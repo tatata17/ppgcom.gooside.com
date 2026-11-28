@@ -71,22 +71,26 @@
   }
   function text(s) { bar.appendChild(document.createTextNode(s)); }
 
+  // トップページは【ご案内】枠に同じ説明があるので、帯は表示切り替えの件だけにする
+  var brief = me.getAttribute('data-banner') === 'off';
+  var lead = brief ? '' : 'このページは『Read Me! GIRLS!』（スカポン太氏）の非公式アーカイブです。';
+
   if (mobile) {
-    text('このページは『Read Me! GIRLS!』（スカポン太氏）の非公式アーカイブです。スマホ向けに表示を調整しており、原本のレイアウトとは異なります。 ');
+    text(lead + 'スマホ向けに表示を調整しており、原本のレイアウトとは異なります。 ');
     bar.appendChild(link('原本の表示にする', '#', function () {
       setPref('original'); location.reload(); return false;
     }));
-    text(' ／ ');
+    if (!brief) text(' ／ ');
   } else if (small) {
-    text('このページは『Read Me! GIRLS!』（スカポン太氏）の非公式アーカイブです。原本どおりの表示にしています。 ');
+    text(lead + '原本どおりの表示にしています。 ');
     bar.appendChild(link('スマホ向け表示にする', '#', function () {
       setPref(null); location.reload(); return false;
     }));
-    text(' ／ ');
+    if (!brief) text(' ／ ');
   } else {
     text('このページは『Read Me! GIRLS!』（スカポン太氏）の非公式アーカイブです。原本と異なる点があります。 ');
   }
-  bar.appendChild(link('このアーカイブについて', about));
+  if (!brief || !small) bar.appendChild(link('このアーカイブについて', about));
 
   function place() {
     if (document.body && document.body.contains(me)) {
